@@ -70,7 +70,7 @@ Mildly rude
 
 - WELL SHIT
 - #1 LOSER
-- IF U AINT 1st UR LAST *(split across base facets as: "IF U", "AINT", "1st UR", "LAST"; yes, that Talladega Nights line)*
+- IF U AINT 1st UR LAST *(yes, that Talladega Nights line; split across base facets as: "IF U", "AINT", "1st UR", "LAST")*
 
 Family-friendly
 
