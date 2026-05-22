@@ -88,8 +88,8 @@ handle_edge_r     = handle_t * 0.2; // round-over on the bar's lengthwise edges
 handle_edge_fn    = 16;          // $fn for the rounded-edge geometry
 handle_low_t      = 0.13;        // lower attach as a t-fraction up the flare
                                  // (0 = stem top, 1 = top of flare)
-handle_inset      = ref * 0.08;  // how far each end sinks into the bowl wall
-handle_out        = ref * 0.15;  // flare: outer corner radius past the bowl wall
+handle_inset      = ref * 0.1;  // how far each end sinks into the bowl wall
+handle_out        = ref * 0.17;  // flare: outer corner radius past the bowl wall
 handle_rise_lead  = 0.30;        // steep start: fraction of the total rise spent
                                  // lifting off near-vertical before the flare
                                  // run begins (higher = more vertical lift-off)
@@ -100,6 +100,10 @@ handle_corner_r   = ref * 0.035; // fillet radius rounding the flare-to-top
                                  // top; large adds a near-vertical stretch.
 handle_arc_steps  = 16;          // segments in the rounded corner arc
 handle_bridge_max = 45;          // mm, max horizontal top span (FDM bridge limit)
+
+// Fraction of the rim height that the handle top should intrude into.
+// 0 = handle just at rim bottom; 0.2 => handle enters 20% up into the rim band.
+handle_rim_overlap = 0.40;
 
 // 2. Derived dimensions
 stem_r  = stem_d / 2;
@@ -143,7 +147,7 @@ assert(rim_flare_h >= 0 && rim_flare_h <= rim_h, "rim_flare_h must be between 0 
 //                         level with p2 so the top run is horizontal
 handle_low_z  = stem_h + flare_h * handle_low_t;
 handle_low_r  = stem_r + (bowl_r - stem_r) * (1 - cos(180 * handle_low_t)) / 2;
-handle_high_z = z_rim0 - handle_t / 2;            // bar top lands just under rim
+handle_high_z = z_rim0 + rim_h * handle_rim_overlap - handle_t / 2; // bar top lands slightly into the rim
 handle_span   = handle_high_z - handle_low_z;     // total rise of the handle
 
 handle_p0 = [handle_low_r - handle_inset, handle_low_z];
