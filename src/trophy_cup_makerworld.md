@@ -28,6 +28,7 @@ So this version rethinks the parts for robustness. The goal: keep the tiny charm
 - **Silk/metallic PLA:** slow the print speed, drop nozzle temp slightly, and use active part cooling to cut stringing and sheen artifacts.
 - If your slicer preview shows rough overhangs around the ~100-110 layer band, try a touch more cooling there, a small brim, or scaling down slightly.
 - Prints flat on its base, no supports needed for most filaments.
+- **Print time:** ~22 minutes for the single-color (non-AMS) version; ~1 hour 27 minutes for the AMS multi-color version.
 
 ## Base text options
 
