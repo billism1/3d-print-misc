@@ -42,6 +42,10 @@ The trophy base is engraved with text. Pick the vibe that fits; these are sized 
 
 **Family-friendly:** BEST MOM / BEST DAD / BEST BOSS
 
+## Source
+
+OpenSCAD source and project files: https://github.com/billism1/3d-print-misc
+
 ## Shout-out
 
 Thanks to MakerWorld user **53r** for the inspiration; their "You Tried, Here's a Trophy (World's Smallest)" is delightful: https://makerworld.com/en/models/1765359-you-tried-here-s-a-trophy-world-s-smallest
