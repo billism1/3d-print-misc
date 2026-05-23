@@ -4,7 +4,7 @@
 
 Yep, another over-engineered version of something small or simple. Somehow that's the fun part for me. Modeling it in code, exposing every parameter, engineering it beyond all reason. Useful? No idea.
 
-This is a tiny cup-style trophy designed to print *cleanly* at small scale, even on finicky silk and metallic PLA. It was built in OpenSCAD from revolved profiles and boolean-assembled parts, then exported and scaled down to its tiny final size for printing. The print file here gives you the finished, ready-to-slice model.
+This is a tiny cup-style trophy designed to print *cleanly* at small scale, even on finicky silk and metallic PLA. It was built in OpenSCAD (source available on my GitHub: https://github.com/billism1/3d-print-misc) from revolved profiles and boolean-assembled parts, then exported and scaled down to its tiny final size for printing. The print file here gives you the finished, ready-to-slice model.
 
 The inspiration came from MakerWorld user **53r**'s delightful ["You Tried, Here's a Trophy (World's Smallest)"](https://makerworld.com/en/models/1765359-you-tried-here-s-a-trophy-world-s-smallest). Their silhouette is excellent, but when I tried printing a similar tiny cup trophy on finicky silk and metallic PLA, two things gave me trouble:
 
