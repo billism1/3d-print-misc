@@ -38,11 +38,12 @@ So I designed my own version from scratch with those issues in mind. The goal: k
     - Bambu Silk+
     - Bambu Sparkle Classic Gold
     - SUNLU Meta PLA
+    - SUNLU PLA+ 2.0
 - **Silk/metallic PLA:** slow the print speed, drop nozzle temp slightly, and use active part cooling to cut stringing and sheen artifacts.
 - If your slicer preview shows rough overhangs around the ~100-110 layer band, try a touch more cooling there, a small brim, or scaling down slightly.
 - Prints flat on its base, no supports needed for most filaments.
 - **Print time:** ~17.5 minutes for the single-color (non-AMS) version; ~1 hour 11 minutes for the AMS multi-color version, depending on filament used.
-- **Filament usage:** the solid (single-color) piece prints with only about **1.2 grams** of filament.
+- **Filament usage:** prints with only about 1.2 grams of filament.
 
 ## Base text options
 
