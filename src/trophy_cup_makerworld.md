@@ -1,6 +1,6 @@
 # Tiny Trophy
 
-## Forgiving Tiny Cup Trophy for Silk/Metallic PLA
+## Super Fast, Super Easy Tiny Cup Trophy
 
 Yep, another over-engineered version of something tiny and simple. Somehow that's the fun part: modeling it in code, exposing every parameter, engineering it beyond all reason. Useful? No idea.
 
@@ -11,7 +11,7 @@ This is a tiny cup-style trophy designed to print *cleanly* at small scale, even
 A tiny cup trophy with optional handles, reworked to be forgiving at small scale. Two problems I hit on a similar model:
 
 - Nasty overhangs where the cup meets the handles.
-- Engraved letters printing as tiny unsupported islands that blob or fail with some of the more unforgiving filaments.
+- Raised letters printing as tiny unsupported islands that blob or fail with some of the more unforgiving filaments.
 
 So this version rethinks the parts for robustness. The goal: keep the tiny charm, but make it forgiving for metallic/silk filament and small printers.
 
@@ -32,7 +32,7 @@ So this version rethinks the parts for robustness. The goal: keep the tiny charm
 
 ## Base text options
 
-The trophy base is engraved with text. Pick the vibe that fits; these are sized to fit the base skirt:
+The trophy base has raised (embossed) text. Pick the vibe that fits; these are sized to fit the base skirt:
 
 **Encouraging:** WELL DONE / NICE TRY / GOOD JOB / YAY YOU
 
