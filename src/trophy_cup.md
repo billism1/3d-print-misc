@@ -30,6 +30,7 @@ Design choices
 - Parametric OpenSCAD design: scale by changing the included base's `base_width` and `total_height`.
 - Reduced overhangs in the handles to improve small-scale printability.
 - Handles designed to be printable without extra support for most filaments.
+- Gentler curvature on the bottom of the cup means less overhang in that transition, avoiding the gnarly artifacts silk PLA tends to leave there.
 - Simplified, bolder letterforms and an embedded letter depth in the included 3MF file, applied in Bambu Studio to avoid tiny floating strokes.
 - Text is positioned on the base skirt and pushed into the model; this gives each character a solid backing, preventing overhangs and fragile isolated extrusion paths.
 

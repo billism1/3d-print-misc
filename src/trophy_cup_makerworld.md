@@ -6,18 +6,17 @@ Yep, another over-engineered version of something tiny and simple. Somehow that'
 
 This is a tiny cup-style trophy designed to print *cleanly* at small scale, even on finicky silk and metallic PLA. It was built in OpenSCAD from revolved profiles and boolean-assembled parts, then exported and scaled down to its tiny final size for printing. The print file here gives you the finished, ready-to-slice model.
 
-## What this is
-
-A tiny cup trophy with optional handles, reworked to be forgiving at small scale. Two problems I hit on a similar model:
+The inspiration came from MakerWorld user **53r**'s delightful ["You Tried, Here's a Trophy (World's Smallest)"](https://makerworld.com/en/models/1765359-you-tried-here-s-a-trophy-world-s-smallest). Their silhouette is excellent, but when I tried printing a similar tiny cup trophy on finicky silk and metallic PLA, two things gave me trouble:
 
 - Nasty overhangs where the cup meets the handles.
-- Raised letters printing as tiny unsupported islands that blob or fail with some of the more unforgiving filaments.
+- Raised letters printing as tiny unsupported islands that blob or fail on the more unforgiving filaments.
 
-So this version rethinks the parts for robustness. The goal: keep the tiny charm, but make it forgiving for metallic/silk filament and small printers.
+So I designed my own version from scratch with those issues in mind. The goal: keep the tiny charm, but make it forgiving for metallic/silk filament and small printers.
 
 ## What makes this one print well
 
 - **Reduced overhangs in the handles**, printable without extra support for most filaments.
+- **Gentler curvature on the bottom of the cup**, so the cup-to-base transition has less overhang and avoids the gnarly artifacts silk PLA tends to leave there.
 - **Bolder, simplified letterforms** with embedded letter depth, so characters get a solid backing instead of fragile floating strokes.
 - **Text sits on the base skirt and is pushed into the model**, so every character has solid backing, no isolated extrusion paths, no overhangs.
 - Proportions tuned so the cup, rim, and base read clearly even at this tiny scale.
@@ -48,6 +47,6 @@ OpenSCAD source and project files: https://github.com/billism1/3d-print-misc
 
 ## Shout-out
 
-Thanks to MakerWorld user **53r** for the inspiration; their "You Tried, Here's a Trophy (World's Smallest)" is delightful: https://makerworld.com/en/models/1765359-you-tried-here-s-a-trophy-world-s-smallest
+All respect to **53r**. Their original ["You Tried, Here's a Trophy (World's Smallest)"](https://makerworld.com/en/models/1765359-you-tried-here-s-a-trophy-world-s-smallest) is what inspired me to design this one. My version is a separate model built from scratch in OpenSCAD, aimed at keeping the tiny charm while being more forgiving on metallic/silk filament and small printers.
 
-All respect to 53r: their trophy has an excellent silhouette. This version is my compromise to keep the tiny charm while being more forgiving to metallic/silk filament and small printers.
+BTW, I believe this one is *slightly* smaller than the other "world's smallest". Just sayin'... 😄
