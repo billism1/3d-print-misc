@@ -2,7 +2,7 @@
 
 ## Super Fast, Super Easy Tiny Cup Trophy
 
-Yep, another over-engineered version of something tiny and simple. Somehow that's the fun part: modeling it in code, exposing every parameter, engineering it beyond all reason. Useful? No idea.
+Yep, another over-engineered version of something small or simple. Somehow that's the fun part for me. Modeling it in code, exposing every parameter, engineering it beyond all reason. Useful? No idea.
 
 This is a tiny cup-style trophy designed to print *cleanly* at small scale, even on finicky silk and metallic PLA. It was built in OpenSCAD from revolved profiles and boolean-assembled parts, then exported and scaled down to its tiny final size for printing. The print file here gives you the finished, ready-to-slice model.
 
@@ -23,7 +23,13 @@ So I designed my own version from scratch with those issues in mind. The goal: k
 
 ## Print tips
 
-- **Filaments tested:** Bambu Silk+ Gold PLA and Creality Hyper Series Yellow PLA. Both printed much cleaner with these tweaks.
+- **Filaments tested** (all printed with excellent results):
+    - Creality Hyper PLA
+    - Elegoo Silk PLA
+    - Bambu Wood PLA
+    - Bambu Silk+
+    - Bambu Sparkle Classic Gold
+    - SUNLU Meta PLA
 - **Silk/metallic PLA:** slow the print speed, drop nozzle temp slightly, and use active part cooling to cut stringing and sheen artifacts.
 - If your slicer preview shows rough overhangs around the ~100-110 layer band, try a touch more cooling there, a small brim, or scaling down slightly.
 - Prints flat on its base, no supports needed for most filaments.

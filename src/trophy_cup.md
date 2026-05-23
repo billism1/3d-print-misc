@@ -2,7 +2,7 @@
 Tiny Trophy
 ===========
 
-Yep, another over-engineered version of something tiny or simple. Somehow that's the fun part for me. Modeling it in code, exposing every parameter, engineering it beyond all reason. Useful? No idea.
+Yep, another over-engineered version of something small or simple. Somehow that's the fun part for me. Modeling it in code, exposing every parameter, engineering it beyond all reason. Useful? No idea.
 
 A parametric cup-style trophy designed for small-object FDM printing and finicky filaments like silk/metallic PLA. Built in OpenSCAD from revolved profiles and boolean-assembled parts, the model generates the cup, rim, and optional handles from a few base parameters so you can scale or swap bases without hand-editing shapes. The tiny final print size is achieved by scaling the output in the `tiny_trophy.3mf` file, while the OpenSCAD source provides the core geometry and proportions.
 
@@ -37,7 +37,13 @@ Design choices
 Print tips
 ----------
 
-- Filaments tested: Bambu Silk+ Gold PLA and Creality Hyper Series Yellow PLA. Both printed much cleaner with these tweaks.
+- Filaments tested (all printed with excellent results):
+    - Creality Hyper PLA
+    - Elegoo Silk PLA
+    - Bambu Wood PLA
+    - Bambu Silk+
+    - Bambu Sparkle Classic Gold
+    - SUNLU Meta PLA
 - If you use silk/metallic PLA: slow print speed, slightly lower nozzle temps, and active part cooling help reduce stringing and sheen-related artifacts.
 - If your slicer preview shows rough overhangs around the ~100–110 layer range, try reducing scale slightly, increasing cooling for that layer band, or adding a small brim.
 - Orientation: the script is assembled to sit on the included base; use `show_base = false` to export the cup alone.
