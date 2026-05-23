@@ -11,7 +11,7 @@ A parametric cup-style trophy designed for small-object FDM printing and finicky
 Shout-out
 ---------
 
-Thanks to makerworld.com user 53r for the inspiration; their "World's Smallest Trophy" is delightful: https://makerworld.com/en/models/1765359-you-tried-here-s-a-trophy-world-s-smallest
+Thanks to makerworld.com user 5er for the inspiration; their "World's Smallest Trophy" is delightful: https://makerworld.com/en/models/1765359-you-tried-here-s-a-trophy-world-s-smallest
 
 What this is
 ------------
@@ -90,4 +90,4 @@ Family-friendly
 Notes
 -----
 
-With all respect to 53r: their trophy has an excellent silhouette. This version is my compromise to keep the tiny charm while being more forgiving to metallic/silk filaments and small printers.
+With all respect to 5er: their trophy has an excellent silhouette. This version is my compromise to keep the tiny charm while being more forgiving to metallic/silk filaments and small printers.
