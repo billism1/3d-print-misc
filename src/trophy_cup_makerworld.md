@@ -6,6 +6,14 @@ Yep, another over-engineered version of something small or simple. Somehow that'
 
 This is a tiny cup-style trophy designed to print *cleanly* at small scale, even on finicky silk and metallic PLA. It was built in OpenSCAD (source available on my GitHub: https://github.com/billism1/3d-print-misc) from revolved profiles and boolean-assembled parts, then exported and scaled down to its tiny final size for printing. The print file here gives you the finished, ready-to-slice model.
 
+## Designed for easy printing
+
+- **No supports needed**. Prints flat on its base.
+- **Quick print**, about **15 minutes** for the single-color version.
+- **Uses very little filament**, only around **1.2 grams** per trophy.
+- **Customizable text** on the base. Pick your vibe (see suggestions below).
+- **Tested across many PLA filaments** with great results, including excellent prints in **Silk PLA**.
+
 The inspiration came from MakerWorld user **5er**'s delightful ["You Tried, Here's a Trophy (World's Smallest)"](https://makerworld.com/en/models/1765359-you-tried-here-s-a-trophy-world-s-smallest). Their silhouette is excellent, but when I tried printing a similar tiny cup trophy on finicky silk and metallic PLA, two things gave me trouble:
 
 - Nasty overhangs where the cup meets the handles.
