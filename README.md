@@ -19,8 +19,6 @@ Miscellaneous 3D models too small to warrant their own repository. Each model li
 
 ## Tiny Trophy
 
-![Tiny Trophy OpenSCAD render](images/tiny_trophy/tiny_trophy_openscad_01.png)
-
 Parametric cup-style trophy designed for small-object FDM printing and finicky filaments (silk/metallic PLA). Built in OpenSCAD from revolved profiles and boolean-assembled parts, scaled in the 3MF file for tiny final print size.
 
 - Build notes: [src/trophy_cup.md](src/trophy_cup.md)
