@@ -19,7 +19,7 @@ The inspiration came from MakerWorld user **5er**'s delightful ["You Tried, Here
 - Nasty overhangs where the cup meets the handles.
 - Raised letters printing as tiny unsupported islands that blob or fail on the more unforgiving filaments.
 
-So I designed my own version from scratch with those issues in mind. The goal: keep the tiny charm, but make it forgiving for metallic/silk filament and small printers.
+So I designed my own version from scratch with those issues in mind. The goal: keep the tiny charm, but make it forgiving, even for silk filaments.
 
 ## What makes this one print well
 
