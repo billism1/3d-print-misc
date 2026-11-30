@@ -18,21 +18,25 @@
 // the flange bridges the 6–7 mm channel between them. No support needed.
 //
 // Plastic is thicker than the original metal, so the extra thickness is added
-// away from the glass: the plug grows inward and the lip grows outward. The
-// surfaces that touch the glass keep the original lid's dimensions.
+// away from the glass: the plug grows inward and the lip grows outward. The lip
+// is sized from the measured glass rim, the plug from the original metal lid.
 
 // ── Parameters ────────────────────────────────────────────────────────────────
 part    = "lid";   // "lid" | "fit_test" (lid without centre panel – quick fit check)
 cutaway = false;   // true = remove the -Y half to inspect the profile
 
-// Measured from the original metal lid (glass-mating surfaces)
+// Measured from the glass candle holder
+glass_od   = 100.35; // mm – outside diameter of the glass rim the lip fits over
+glass_wall = 4.5;    // mm – glass rim thickness at its thickest point (uneven)
+
+// Measured from the original metal lid
 lid_h      = 5.0;    // mm – overall height, lid lying flat
-skirt_id   = 99.0;   // mm – inside diameter of the outer lip (100 mm OD − 2 × ~0.5 mm metal)
 plug_top_d = 88.0;   // mm – plug OD where it meets the flange (6 mm rim seen from the top)
 plug_bot_d = 86.0;   // mm – plug OD at the bottom (7 mm channel seen from below)
 
-// Fit
-clearance = 0.5;     // mm – on diameter: plug printed smaller, lip printed larger
+// Fit (on diameter)
+skirt_clearance = 1.0;  // mm – lip ID over glass_od; generous for hand-made, slightly oval glass
+plug_clearance  = 0.5;  // mm – plug printed smaller than the original
 
 // Print thickness and edge treatment
 thickness = 2.0;     // mm – flange, centre panel and plug wall
@@ -47,12 +51,13 @@ corner_fn = 48;      // segments per full circle for the small profile roundings
 
 // ── Derived ───────────────────────────────────────────────────────────────────
 plug_h  = lid_h - thickness;               // flange underside height = plug drop
-r_top   = (plug_top_d - clearance) / 2;    // plug outer radius at flange
-r_bot   = (plug_bot_d - clearance) / 2;    // plug outer radius at bottom
-rs_in   = (skirt_id + clearance) / 2;      // lip inner radius
+r_top   = (plug_top_d - plug_clearance) / 2;   // plug outer radius at flange
+r_bot   = (plug_bot_d - plug_clearance) / 2;   // plug outer radius at bottom
+rs_in   = (glass_od + skirt_clearance) / 2;    // lip inner radius
 lid_r   = rs_in + skirt_t;                 // printed outer radius
 skirt_z = lid_h - skirt_h;                 // lip bottom height (0 = on the plate)
 taper   = (r_top - r_bot) / plug_h;        // radial run per mm of height
+glass_id_min = glass_od - 2 * glass_wall;  // smallest glass opening (at the thickest wall)
 
 // Inner surface of the plug wall runs parallel to the outer surface
 ri_bot   = r_bot - thickness;              // at z = 0
@@ -62,11 +67,12 @@ ri_top   = ri_bot + taper * lid_h;         // recess rim at top face
 // ── Console Output ────────────────────────────────────────────────────────────
 echo("Input parameters:");
 echo("  part", part);
+echo("  glass_od", glass_od);
 echo("  lid_h", lid_h);
-echo("  skirt_id", skirt_id);
 echo("  plug_top_d", plug_top_d);
 echo("  plug_bot_d", plug_bot_d);
-echo("  clearance", clearance);
+echo("  skirt_clearance", skirt_clearance);
+echo("  plug_clearance", plug_clearance);
 echo("  thickness", thickness);
 echo("  skirt_t", skirt_t);
 echo("  skirt_h", skirt_h);
@@ -81,13 +87,18 @@ echo("  printed plug OD at flange", 2 * r_top);
 echo("  printed plug OD at bottom", 2 * r_bot);
 echo("  channel width at flange", rs_in - r_top);
 echo("  channel width at bottom", rs_in - r_bot);
+echo("  glass opening (min)", glass_id_min);
+echo("  plug gap to glass per side", (glass_id_min - 2 * r_top) / 2);
 echo("  plug drop below flange", plug_h);
 echo("  recess depth", lid_h - thickness);
 echo("  recess floor diameter", 2 * ri_floor);
 
 assert(part == "lid" || part == "fit_test",      "part must be \"lid\" or \"fit_test\"");
 assert(plug_bot_d <= plug_top_d,                 "plug must taper inward toward the bottom");
-assert(plug_top_d < skirt_id,                    "plug must be smaller than the lip");
+assert(plug_top_d < glass_od,                    "plug must be smaller than the glass rim");
+assert(skirt_clearance >= 0.3,                   "skirt_clearance below 0.3 mm will not slide over the glass");
+assert(2 * r_top < glass_id_min,                 "plug too large for the glass opening");
+assert(rs_in - r_top > glass_wall,               "channel too narrow for the glass rim");
 assert(thickness >= 1.2,                         "thickness below 1.2 mm is too weak for FDM");
 assert(skirt_t >= 0.8,                           "skirt_t below 0.8 mm will not print reliably");
 assert(plug_h >= 1.0,                            "lid_h too small for this thickness");
