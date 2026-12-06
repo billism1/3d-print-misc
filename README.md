@@ -11,6 +11,7 @@ Miscellaneous 3D models too small to warrant their own repository. Each model li
 | Beer can koozy — basic body example | [beer_can_koozy_negative.scad](src/beer_can_koozy_negative.scad) (`show_koozy=true`) | [beer_can_koozy_example_basic.stl](publication/beer_can_koozy_example_basic.stl) |
 | Beer can koozy — basic, sliced | — | [basic_beer_can_coozy.3mf](publication/basic_beer_can_coozy.3mf) |
 | Trophy cup (on selected base) | [trophy_cup.scad](src/trophy_cup.scad) | [trophy_cup.stl](publication/trophy_cup.stl) |
+| Trophy cup — MakerWorld single-file `.scad` (generated) | [trophy_cup.scad](src/trophy_cup.scad) + base | [trophy_cup_makerworld.scad](publication/trophy_cup_makerworld.scad) |
 | Trophy base — ogee, minimal | [trophy_base_ogee_minimal.scad](src/trophy_base_ogee_minimal.scad) | [trophy_base_ogee_minimal.stl](publication/trophy_base_ogee_minimal.stl) |
 | Trophy base — ogee | [trophy_base_ogee.scad](src/trophy_base_ogee.scad) | [trophy_base_ogee.stl](publication/trophy_base_ogee.stl) |
 | Trophy base — scotia | [trophy_base_scotia.scad](src/trophy_base_scotia.scad) | [trophy_base_scotia.stl](publication/trophy_base_scotia.stl) |
@@ -22,7 +23,8 @@ Miscellaneous 3D models too small to warrant their own repository. Each model li
 Parametric cup-style trophy designed for small-object FDM printing and finicky filaments (silk/metallic PLA). Built in OpenSCAD from revolved profiles and boolean-assembled parts, scaled in the 3MF file for tiny final print size.
 
 - Build notes: [src/trophy_cup.md](src/trophy_cup.md)
-- MakerWorld publication copy: [src/trophy_cup_makerworld.md](src/trophy_cup_makerworld.md)
+- MakerWorld publication copy: [publication/trophy_cup_makerworld.md](publication/trophy_cup_makerworld.md)
+- MakerWorld single-file OpenSCAD (generated, base inlined): [publication/trophy_cup_makerworld.scad](publication/trophy_cup_makerworld.scad). See [MakerWorld single-file builds](#makerworld-single-file-builds)
 - Published on MakerWorld: https://makerworld.com/en/models/1765359-you-tried-here-s-a-trophy-world-s-smallest (inspiration credit: user 53r)
 
 ## Repository Layout
@@ -59,3 +61,50 @@ powershell -ExecutionPolicy Bypass -File render_all.ps1
 Renders every `src/*.scad` file. Some files emit multiple variants — e.g.
 `beer_can_koozy_negative.scad` produces both `beer_can_koozy_negative.stl`
 (negative only) and `beer_can_koozy_example_basic.stl` (full koozy body).
+
+## MakerWorld single-file builds
+
+MakerWorld's Parametric Model Maker runs one uploaded `.scad` file and cannot
+load custom `include <...>` files. `trophy_cup.scad` includes its base file, so
+[build_makerworld.py](build_makerworld.py) generates a self-contained copy with
+every local include inlined:
+
+| Source | Generated (upload this to MakerWorld) |
+|--------|---------------------------------------|
+| [src/trophy_cup.scad](src/trophy_cup.scad) + the base it includes | [publication/trophy_cup_makerworld.scad](publication/trophy_cup_makerworld.scad) |
+
+**Rerun the build after every change to a `.scad` in `src/`** (the cup or any base file),
+and commit the regenerated file with its sources. Never edit the generated
+file by hand. Requires Python 3 (standard library only).
+
+```powershell
+python build_makerworld.py            # regenerate all targets
+python build_makerworld.py --check    # exit 1 if any generated file is stale; writes nothing
+python build_makerworld.py --verify   # regenerate, then render source + output in OpenSCAD and compare meshes
+```
+
+Notes:
+
+- The generated file uses the base that is active (uncommented) in
+  `trophy_cup.scad`. To publish a different base, switch the `include` line in
+  the source and rebuild.
+- The Customizer shows the same parameters for the source and the generated
+  file: the ones in the visible groups at the top of `trophy_cup.scad`
+  (`show_base`, `wall`, `seat_depth`, `handles_on`, `handle_low_t`,
+  `handle_rim_overlap`). Everything else, including all of the inlined base's
+  variables, sits in the `[Hidden]` group. To expose another parameter, move it
+  above `/* [Hidden] */` in the source with a one-line description above it
+  and a `[min:step:max]` range checked against the asserts.
+- The included file's modules and top-level geometry are moved to the end of
+  the generated file. The Customizer stops reading parameters at the first
+  module, so this keeps the layout working if parameters ever follow the
+  `include`. The model itself is unchanged.
+- `--verify` checks both: the source and the generated file must render the
+  same mesh and export the same Customizer parameters (needs OpenSCAD Nightly
+  for the parameter export).
+- To add another model, append its `(source, output)` pair to `TARGETS` at the
+  top of the script.
+- Claude Code runs the build automatically: a PostToolUse hook in
+  [.claude/settings.json](.claude/settings.json) regenerates the outputs whenever
+  Claude edits a `src/` `.scad`, and warns if it edits a generated file.
+  Edits made outside Claude still need a manual run (or `--check` before committing).

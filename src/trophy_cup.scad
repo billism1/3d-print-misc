@@ -24,13 +24,38 @@
 //   - scotia base -> platform diam. = top_width
 // Keep `stem_d` below that platform size when retuning proportions.
 
-// Render toggle for the base. Must be set BEFORE the `include` line —
-// the base file runs its own assembly during `include`, so this value
-// has to exist by then. Set false to render the cup alone (e.g. to
-// export the cup as a separate STL).
+// 0. Customizer parameters
+//    The only values shown in OpenSCAD's Customizer (and MakerWorld's
+//    Parametric Model Maker); everything in the Hidden group is internal.
+//    Customizer rules: a parameter's description is the single comment
+//    line directly above it, and the trailing [min:step:max] sets its
+//    slider range. The ranges were checked against the asserts below, so
+//    every slider value builds. Keep them in step when retuning.
+//    Use only // comments before the first module: the Customizer reads
+//    every block comment there as a group marker.
+
+/* [Display] */
+// Show the base under the cup. Off = cup alone (e.g. to export it as a separate STL).
 show_base = true;
 
-// Select the desiged base by including its file here:
+/* [Cup] */
+// Bowl wall thickness in mm (print constraint).
+wall = 5;                   // [2:0.5:8]
+// How far the stem sinks into the base so the two fuse, in mm.
+seat_depth = 1;             // [0.5:0.5:3]
+
+/* [Handles] */
+// Add a pair of loving-cup handles on opposite sides of the bowl.
+handles_on = true;
+// Lower handle attach point, as a fraction up the bowl's flared foot (0 = stem top).
+handle_low_t = 0.13;        // [0.02:0.01:0.3]
+// How far the handle top reaches into the rim band (0 = rim bottom, 1 = rim top).
+handle_rim_overlap = 0.40;  // [0:0.05:1]
+
+/* [Hidden] */
+// Select the desired base by including its file here. `show_base` must
+// already be set (above): the base file runs its own assembly during
+// `include`, so the value has to exist by then.
 include <trophy_base_ogee_minimal.scad>
 //include <trophy_base_ogee.scad>
 //include <trophy_base_scotia.scad>
@@ -57,11 +82,10 @@ rim_h       = ref * 0.11;   // mm, rim band height (Z) — must be <= bowl_wall_
 rim_flare_h = ref * 0.01;   // mm, height of the rim's angled underside flare;
                             // keep >= rim_t for a <=45 deg, support-free overhang
 
-wall        = 5;            // mm, bowl wall thickness (print constraint)
+// wall, seat_depth: Customizer parameters at the top of the file.
 bowl_floor  = ref * 0.10;   // mm of solid between the stem top and cavity floor
 inner_round = ref * 0.16;   // radius of the rounded cavity bottom
 
-seat_depth  = 1;            // mm the stem sinks into the base to fuse them
 cavity_over = 5;            // mm the cavity overshoots the rim to open it
 
 cup_fn      = 150;          // $fn for the revolved cup surfaces
@@ -76,7 +100,8 @@ cup_steps   = 60;           // segments per curved profile section
 // cavity cut trims the buried inner end flush. The lift-off and flare run
 // stay <=45 deg (support-free); the horizontal top prints as a short
 // bridge.
-handles_on        = true;        // true = add the two opposite handles
+// handles_on, handle_low_t, handle_rim_overlap: Customizer parameters at the
+// top of the file.
 handle_t          = ref * 0.09;  // bar side in X and Z (rise/flare plane)
 handle_y          = handle_t * 2.2; // bar depth in Y (raise above handle_t for a
                                  // thicker handle without changing the profile)
@@ -86,13 +111,14 @@ handle_top_t      = handle_t * 1.2; // Z thickness of the horizontal top run; ra
                                  // rim; tapers from handle_t through the corner.
 handle_edge_r     = handle_t * 0.2; // round-over on the bar's lengthwise edges
 handle_edge_fn    = 16;          // $fn for the rounded-edge geometry
-handle_low_t      = 0.13;        // lower attach as a t-fraction up the flare
-                                 // (0 = stem top, 1 = top of flare)
 handle_inset      = ref * 0.1;  // how far each end sinks into the bowl wall
 handle_out        = ref * 0.17;  // flare: outer corner radius past the bowl wall
 handle_rise_lead  = 0.30;        // steep start: fraction of the total rise spent
                                  // lifting off near-vertical before the flare
-                                 // run begins (higher = more vertical lift-off)
+                                 // run begins (higher = more vertical lift-off).
+                                 // Not in the Customizer: only ~0.25-0.45 passes
+                                 // the 45 deg asserts, and that window shifts
+                                 // with the other handle values.
 handle_corner_r   = ref * 0.035; // fillet radius rounding the flare-to-top
                                  // corner (flare stays straight, then arcs
                                  // into the horizontal top run). Small keeps
@@ -100,10 +126,6 @@ handle_corner_r   = ref * 0.035; // fillet radius rounding the flare-to-top
                                  // top; large adds a near-vertical stretch.
 handle_arc_steps  = 16;          // segments in the rounded corner arc
 handle_bridge_max = 45;          // mm, max horizontal top span (FDM bridge limit)
-
-// Fraction of the rim height that the handle top should intrude into.
-// 0 = handle just at rim bottom; 0.2 => handle enters 20% up into the rim band.
-handle_rim_overlap = 0.40;
 
 // 2. Derived dimensions
 stem_r  = stem_d / 2;

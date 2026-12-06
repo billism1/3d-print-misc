@@ -25,6 +25,7 @@ What's included
 
 - `trophy_cup.scad`: parametric cup script (revolved outer/inner profiles, handles, cavity).
 - A set of interchangeable base files (`trophy_base_*.scad`). Include one at the top of the script to assemble the full trophy.
+- `publication/trophy_cup_makerworld.scad`: generated single-file version for MakerWorld's Parametric Model Maker, with the active base inlined (MakerWorld can't load custom includes). Regenerate with `python build_makerworld.py` after editing any of the `.scad` files above; never edit it by hand.
 
 Design choices
 ------------
