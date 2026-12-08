@@ -17,6 +17,24 @@ Miscellaneous 3D models too small to warrant their own repository. Each model li
 | Trophy base — scotia | [trophy_base_scotia.scad](src/trophy_base_scotia.scad) | [trophy_base_scotia.stl](publication/trophy_base_scotia.stl) |
 | Tiny Trophy — single-color, sliced | [trophy_cup.scad](src/trophy_cup.scad) + base | [tiny_trophy_pla.3mf](publication/tiny_trophy_pla.3mf) |
 | Tiny Trophy — multi-color (AMS), sliced | [trophy_cup.scad](src/trophy_cup.scad) + base | [tiny_trophy_pla_ams.3mf](publication/tiny_trophy_pla_ams.3mf) |
+| Cat mascot — flat picture, Santa hat (AMS, 4 colors) | [cat_mascot.scad](src/cat_mascot/cat_mascot.scad) (`design="santa"`) | [cat_mascot_santa.3mf](publication/cat_mascot/cat_mascot_santa.3mf) |
+| Cat mascot — flat picture, plain (AMS, 3 colors) | [cat_mascot.scad](src/cat_mascot/cat_mascot.scad) (`design="plain"`) | [cat_mascot_plain.3mf](publication/cat_mascot/cat_mascot_plain.3mf) |
+
+## Cat mascot
+
+A flat multi-color plaque of a black cat mascot, traced from a picture, printed picture face
+down on a smooth plate so the picture is flat and smooth; the back is plain black. 120 x 95 mm
+(Santa hat) or 120 x 85 mm (plain), 5 mm thick, by default.
+
+![Cat mascot in a Santa hat](images/cat_mascot/cat_mascot_santa.png)
+
+- Print: PLA, 0.20 mm layers, smooth PEI (High Temp) plate, no supports, **bottom shell
+  layers 5** (so the 1 mm picture layer prints solid). Load the 3MF and give each part its
+  filament: black, gold, white (and red).
+- Regenerate: `python tools/trace_cat_mascot.py` (trace the pictures), then
+  `python tools/export_model.py --all` (STLs + 3MF) and `python tools/render_images.py`
+  (renders). Needs OpenSCAD Nightly (roof feature), Python 3 with OpenCV, NumPy, SciPy, and
+  Blender 4.x for the renders.
 
 ## Tiny Trophy
 
@@ -29,7 +47,9 @@ Parametric cup-style trophy designed for small-object FDM printing and finicky f
 
 ## Repository Layout
 
-- `src/` — editable source/design files (OpenSCAD scripts, model notes)
+- `src/` — editable source/design files (OpenSCAD scripts, model notes); newer models in a folder each (`src/<model>/`, with `reference/` pictures)
+- `lib/` — shared OpenSCAD library (`flat_art.scad`)
+- `tools/` — Python tools: picture tracing, exports, renders, mesh check
 - `publication/` — publication-ready STL and sliced 3MF files
 - `images/` — renders and photos referenced by docs
 

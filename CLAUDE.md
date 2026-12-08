@@ -2,6 +2,61 @@
 
 OpenSCAD project targeting FDM 3D printing. Source files in `src/`.
 
+Miscellaneous models for the user's Bambu Lab P1S (0.4 mm nozzle, 4-color AMS, PLA). Use the
+**fdm-design** skill (user-level) for all design work.
+
+**This repo is public on GitHub**: whatever is committed and pushed is published. Before
+committing a picture or model of someone else's logo or brand, or anything that identifies a
+person or place, say so and let the user decide. Commit or push only when asked.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `src/<model>.scad` | older single-file models |
+| `src/<model>/` | newer models: the `.scad`, generated data (`<model>_*_trace.scad`), `reference/` pictures |
+| `lib/flat_art.scad` | flat picture plaques: `rounded_prism()`, `chamfered_prism()`, traced pieces, color layers |
+| `tools/` | `flat_trace.py` + `trace_<model>.py` (picture tracing), `export_model.py` (STL per color + 3MF, `MODELS`), `render_images.py` (Blender renders, `IMAGES`), copies of `mesh_check.py`, `stls_to_3mf.py`, `blender_render.py` |
+| `publication/` | print files: STLs, 3MFs (newer models in `publication/<model>/`) |
+| `images/` | renders and photos (newer models in `images/<model>/`) |
+| `build/` | scratch output of the tools (git-ignored) |
+
+The tools come from the sister repo `../3d-print-gingerbread-stuff`; look there for worked
+examples, don't change it from here. They need OpenSCAD Nightly with `--enable=roof` (the tools
+pass it); `render.ps1` / `render_all.ps1` only cover the older `src/*.scad` models. This PC
+crashes at random under heavy load: the tools retry a crashed OpenSCAD or Blender run pinned to
+one core; don't start heavy jobs in parallel.
+
+## Flat picture prints
+
+A flat-color picture (logo, mascot) made into a flat multi-color plaque printed picture face
+down: use the **flat-picture-print** skill (`.claude/skills/flat-picture-print/`).
+- Trace by script (`tools/trace_<model>.py`), never edit the `_trace.scad` data by hand.
+- The picture face is on z = 0, mirrored left to right; `display = true` turns parts face up
+  for renders. Exports are always face down.
+- Colors fill the first `color_depth` mm (1.0: light colors over black need ~1 mm); the base
+  color is the plaque minus every other color, so colors meet exactly.
+- Regenerate with `python tools/trace_<model>.py`, `python tools/export_model.py --all`,
+  `python tools/render_images.py`. Never overwrite the user's own Bambu Studio projects
+  (`*-final.3mf`); after a model change, tell them to re-import the parts.
+
+## Models
+
+(One entry per newer model: file, what it is, and the user's settled decisions.)
+
+### Cat mascot (`src/cat_mascot/cat_mascot.scad`, exports `publication/cat_mascot/`)
+
+A black cat mascot as a flat picture, to wear in a hat (2026-12-08). Not a cookie or ornament.
+- Two designs from two pictures: `design = "santa"` (Santa hat; black, gold, white, red) and
+  `"plain"` (black, gold, white). Exported as `cat_mascot_<design>.3mf` + per-color STLs,
+  rendered as `images/cat_mascot/cat_mascot_<design>.png`.
+- As the user asked: same thickness as the gingerbread ornaments (5 mm), completely flat
+  picture (no raised lines), printed picture face down on a smooth plate, the back all black.
+  Size like the cookies: 120 mm wide by default (90-150).
+- The pictures were renamed `cat_mascot_*` so no file names the school (this repo is public).
+  Keep the school's name out of committed files. Whether to commit and push the mascot at all
+  is the user's call.
+
 ## MakerWorld single-file builds
 
 MakerWorld's Parametric Model Maker cannot load custom `include` files, so

@@ -33,3 +33,7 @@ Thumbs.db
 
 # Claude Code local (per-machine) settings
 .claude/settings.local.json
+
+# Scratch output of the tools (renders' STLs, trace checks, mesh-check bodies)
+build/
+__pycache__/
