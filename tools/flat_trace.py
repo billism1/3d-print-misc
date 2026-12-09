@@ -12,7 +12,9 @@ for clean digital art instead of photos of cookies:
      enclosed background (a gap under a tail) that should be a hole instead;
   3. the colors are smoothed as one partition (each color's indicator blurred, every pixel takes
      the strongest), so neighbors keep sharing their boundary; specks smaller than speck_px are
-     given to the color round them;
+     given to the color round them; "split" seeds then give chosen pieces of a color a color
+     name of their own (a paint blob that's the same gold as the outline, so it can be given a
+     filament of its own);
   4. narrow places are reported: parts of a color narrower than min_feature_mm at the smallest
      size the model allows (the slicer drops what's narrower than about one 0.42 mm line);
   5. each color except the base is traced as polygons (rings: outline, then holes), sub-pixel,
@@ -26,7 +28,9 @@ for clean digital art instead of photos of cookies:
 The data file defines, with the setting "prefix" (e.g. SANTA) in front of each name:
   <P>_WIDTH_PX, <P>_HEIGHT_PX   the silhouette's size in the picture
   <P>_ORIGIN_PX                 the center of its bounding box: the model's origin
-  <P>_MIN_WIDTH                 the smallest width (mm) the detail was checked at
+  <P>_LOOP_PX                   where a hanging loop goes: the top edge straight above the
+                                silhouette's center of area, so an ornament hangs straight
+  <P>_MIN_WIDTH                the smallest width (mm) the detail was checked at
   <P>_OUTLINE                   the silhouette (one ring)
   <P>_<COLOR>                   pieces of each traced color: each a list of rings, outline first
 Coordinates stay in picture pixels (x right, y down); the model maps them to mm.
@@ -55,10 +59,16 @@ DEFAULTS = {
     "min_width_mm": 90,        # smallest model width; narrow places are reported at this size
     "min_feature_mm": 0.45,    # narrower than this is reported (about one extrusion line)
     "median_px": 3,            # median blur before classifying (JPEG noise)
+    "solid_rgb": 24,           # pixels this close (RGB distance) to a palette color take it
+                               # before blends between two colors are considered
     "sigma_px": 1.0,           # smoothing of the color boundaries
     "outline_sigma_px": 2.0,   # smoothing of the silhouette
     "speck_px": 25,            # bits of a color smaller than this (px area) join their neighbors
     "holes_px": [],            # (x, y) seeds in enclosed background that should be holes
+    "split": {},               # new color -> (palette color, [(x, y) seeds]): the pieces of the
+                               # palette color under the seeds become the new color (add it to
+                               # "order"); for a piece that's the same color as another but
+                               # should get a filament of its own
     "underlap_px": 3,          # how far a color's polygons run under the colors above it
 }
 
@@ -129,11 +139,13 @@ def fmt_ring(r):
     return "[" + ",".join(f"[{x:.1f},{y:.1f}]" for x, y in r) + "]"
 
 
-def classify(img, palette, median_px):
+def classify(img, palette, median_px, solid_rgb=0):
     """Index of a palette color for every pixel. Edge pixels are blends of two neighbors
     (anti-aliasing: gold into black gives brown, nearer red than gold), so each pixel is matched
     to the nearest point on the line between every pair of palette colors (RGB) and takes
-    whichever end of that line it's nearer to."""
+    whichever end of that line it's nearer to. A pixel within solid_rgb of a palette color
+    takes that color first: a mid-tone color can lie on the blend line of two others (gray is
+    on the line from black to white) and would otherwise be read as a blend of them."""
     if median_px > 1:
         img = cv2.medianBlur(img, int(median_px) | 1)
     p = img[:, :, ::-1].reshape(-1, 3).astype(np.float32)
@@ -148,6 +160,10 @@ def classify(img, palette, median_px):
             pick = d < best
             best[pick] = d[pick]
             out[pick] = np.where(t[pick] < 0.5, i, j)
+    if solid_rgb > 0:
+        dp = ((p[:, None, :] - pal[None, :, :]) ** 2).sum(2)
+        near = dp.min(1) < solid_rgb ** 2
+        out[near] = dp[near].argmin(1)
     return out.reshape(img.shape[:2])
 
 
@@ -204,8 +220,13 @@ def run(cfg):
     name, title, image (path), data (path of the .scad written), prefix."""
     c = {**DEFAULTS, **cfg}
     ap = argparse.ArgumentParser(description=f"Trace {c['title']} from its picture.")
-    ap.add_argument("--check", action="store_true", help=f"also write build/{c['name']}/check.png")
+    ap.add_argument("--check", action="store_true", help=f"also write build/<name>/check.png")
+    ap.add_argument("names", nargs="*", help="trace only these pictures (their names, e.g. "
+                    f"{c['name']}; default: all)")
     args = ap.parse_args()
+    if args.names and c["name"] not in args.names:
+        print("  skipped")
+        return
 
     image = ROOT / c["image"]
     data = ROOT / c["data"]
@@ -215,14 +236,30 @@ def run(cfg):
         sys.exit(f"{image}: can't read it")
     names = list(c["palette"])
     k = len(names)
+    for new, (src, _) in c["split"].items():
+        if src not in names or new in names:
+            sys.exit(f"split {new}: {src} must be in the palette and {new} must not")
     for col in [c["background"], c["base"], *c["order"]]:
-        if col not in names:
-            sys.exit(f"{col}: not in the palette ({', '.join(names)})")
+        if col not in names and col not in c["split"]:
+            sys.exit(f"{col}: not in the palette ({', '.join(names)}) nor split")
 
-    cls = classify(img, c["palette"], c["median_px"])
+    cls = classify(img, c["palette"], c["median_px"], c["solid_rgb"])
     sil = silhouette(cls, names.index(c["background"]), c)
     lab = smooth_partition(cls, sil, k, c["sigma_px"])
     lab, moved = drop_specks(lab, k, c["speck_px"])
+
+    # split: the pieces of a color under the seeds get a color of their own
+    rgb_of = dict(c["palette"])
+    for new, (src, seeds) in c["split"].items():
+        si = names.index(src)
+        names.append(new)
+        rgb_of[new] = c["palette"][src]
+        _, cc = cv2.connectedComponents((lab == si).astype(np.uint8), connectivity=8)
+        for (x, y) in seeds:
+            if lab[y, x] != si:
+                print(f"  warning: split seed {(x, y)} for {new} is not on {src}")
+                continue
+            lab[cc == cc[y, x]] = len(names) - 1
 
     cs, _ = cv2.findContours(sil, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     x0, y0, sw, shh = cv2.boundingRect(max(cs, key=cv2.contourArea))
@@ -264,7 +301,7 @@ def run(cfg):
 
     if args.check:
         work.mkdir(parents=True, exist_ok=True)
-        rgb = {nm: tuple(int(v) for v in c["palette"][nm][::-1]) for nm in names}
+        rgb = {nm: tuple(int(v) for v in rgb_of[nm][::-1]) for nm in names}
         g = np.full_like(img, 255)
         for nm in names:
             g[masks[nm] > 0] = rgb[nm]
@@ -272,6 +309,11 @@ def run(cfg):
         g[thin > 0] = (255, 0, 255)
         cv2.imwrite(str(work / "check.png"), np.concatenate([img, g], 1))
         print(f"wrote {(work / 'check.png').relative_to(ROOT)}")
+
+    # hanging loop: on the top edge, straight above the center of area
+    mo = cv2.moments(sil, binaryImage=True)
+    lx = mo["m10"] / mo["m00"]
+    ly = float(np.nonzero(sil[:, int(round(lx))])[0].min()) - 0.5
 
     # --- data file ---
     P = c["prefix"]
@@ -286,6 +328,7 @@ def run(cfg):
         f"{P}_WIDTH_PX = {sw};",
         f"{P}_HEIGHT_PX = {shh};",
         f"{P}_ORIGIN_PX = [{x0 + sw / 2:.1f}, {y0 + shh / 2:.1f}];",
+        f"{P}_LOOP_PX = [{lx:.1f}, {ly:.1f}];   // top edge above the center of area: a hanging loop",
         f"{P}_MIN_WIDTH = {c['min_width_mm']};",
         f"{P}_OUTLINE = {fmt_ring(outline)};",
     ]

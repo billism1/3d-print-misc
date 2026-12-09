@@ -3,6 +3,7 @@
     python tools/export_model.py src/cat_mascot/cat_mascot.scad --name cat_mascot_santa \
         -D 'design="santa"' --colors black,gold,white,red
     python tools/export_model.py --all          # every model in MODELS below
+    python tools/export_model.py cat_mascot_art_teacher_santa   # one model in MODELS
 
 Writes, for an export named <name>:
   publication/<folder>/<name>_<color>.stl   one STL per color (part = "<color>"); colors the
@@ -14,13 +15,15 @@ then runs tools/mesh_check.py on the one-color body (part = "all": watertight, b
 overhangs), written to build/ (it's only checked, not published).
 <folder> is the model's folder under src/ (src/cat_mascot/x.scad -> cat_mascot), or --folder.
 
-Never write over a Bambu Studio project the user made (plates, filaments, settings); give it a
+Never write over a Bambu Studio project the user made (plates, filaments, settings): a 3MF that
+Bambu Studio saved is left alone and the new one goes to build/export/ instead. Give a project a
 name of its own, e.g. <name>-final.3mf, and re-import the parts into it after a change.
 Adapted from the 3d-print-gingerbread-stuff repo. Needs OpenSCAD Nightly (roof feature).
 """
 import argparse
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -35,6 +38,11 @@ MODELS = {
                          "colors": ["black", "gold", "white", "red"]},
     "cat_mascot_plain": {"scad": "src/cat_mascot/cat_mascot.scad", "defines": {"design": "plain"},
                          "colors": ["black", "gold", "white"]},
+    # an ornament (hanging loop): every color of the picture a part of its own
+    "cat_mascot_art_teacher_santa": {"scad": "src/cat_mascot/cat_mascot.scad",
+                                     "defines": {"design": "art_teacher_santa"},
+                                     "colors": ["black", "gold", "white", "red", "brown", "gray",
+                                                "yellow", "blue", "green"]},
 }
 
 
@@ -55,6 +63,11 @@ def export_model(openscad, scad, name, colors, defines, folder=None, var="part",
         sys.exit("Nothing exported: does the model have a part selector with these colors?")
 
     three_mf = out_dir / f"{name}.3mf"
+    if is_slicer_project(three_mf):
+        three_mf = ROOT / "build" / "export" / f"{name}.3mf"
+        three_mf.parent.mkdir(parents=True, exist_ok=True)
+        print(f"  publication/{folder}/{name}.3mf is a Bambu Studio project (saved plates and "
+              f"settings): left alone, the 3MF goes to {three_mf.relative_to(ROOT)}")
     p = subprocess.run([sys.executable, str(TOOLS / "stls_to_3mf.py"), str(three_mf), *parts, "--name", name],
                        capture_output=True, text=True)
     if p.returncode != 0:
@@ -67,6 +80,15 @@ def export_model(openscad, scad, name, colors, defines, folder=None, var="part",
         if export_part(openscad, scad, var, "all", body, defines):
             print("mesh check (one-color body):")
             subprocess.run([sys.executable, str(TOOLS / "mesh_check.py"), str(body)])
+
+
+def is_slicer_project(path):
+    """True if path is a 3MF that Bambu Studio saved as a project (not one stls_to_3mf.py wrote)."""
+    try:
+        with zipfile.ZipFile(path) as z:
+            return "Metadata/project_settings.config" in z.namelist()
+    except (FileNotFoundError, zipfile.BadZipFile):
+        return False
 
 
 def parse_define(d):
@@ -88,7 +110,7 @@ def parse_define(d):
 def main():
     sys.stdout.reconfigure(line_buffering=True)        # keep our lines in order with the subprocesses
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("scad", nargs="?", help="the model, e.g. src/cat_mascot/cat_mascot.scad")
+    ap.add_argument("scad", nargs="?", help="the model, e.g. src/cat_mascot/cat_mascot.scad, or a name in MODELS")
     ap.add_argument("--all", action="store_true", help="export every model in MODELS")
     ap.add_argument("--name", help="export name (default: the file name)")
     ap.add_argument("--colors", default=",".join(COLORS), help=f"parts to export (default: {','.join(COLORS)})")
@@ -106,6 +128,10 @@ def main():
         return
     if not args.scad:
         ap.error("give a model, or --all")
+    if args.scad in MODELS:
+        m = MODELS[args.scad]
+        export_model(openscad, ROOT / m["scad"], args.scad, m["colors"], m["defines"], check=not args.no_check)
+        return
     defines = dict(parse_define(d) for d in args.defines)
     export_model(openscad, args.scad, args.name or Path(args.scad).stem,
                  [c.strip() for c in args.colors.split(",") if c.strip()], defines,

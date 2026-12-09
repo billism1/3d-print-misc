@@ -46,10 +46,22 @@ down: use the **flat-picture-print** skill (`.claude/skills/flat-picture-print/`
 
 ### Cat mascot (`src/cat_mascot/cat_mascot.scad`, exports `publication/cat_mascot/`)
 
-A black cat mascot as a flat picture, to wear in a hat (2026-12-08). Not a cookie or ornament.
-- Two designs from two pictures: `design = "santa"` (Santa hat; black, gold, white, red) and
-  `"plain"` (black, gold, white). Exported as `cat_mascot_<design>.3mf` + per-color STLs,
-  rendered as `images/cat_mascot/cat_mascot_<design>.png`.
+A black cat mascot as a flat picture (2026-12-08): `santa` and `plain` to wear in a hat (not
+ornaments); `art_teacher_santa` an ornament.
+- Designs, one picture each: `design = "santa"` (Santa hat; black, gold, white, red),
+  `"plain"` (black, gold, white), `"art_teacher_santa"` (Santa hat, brush and paint palette;
+  `cat_mascot_art_teacher_santa_reference.png`). Exported as `cat_mascot_<design>.3mf` +
+  per-color STLs, rendered as `images/cat_mascot/cat_mascot_<design>.png`.
+- Art teacher: every color of the picture is a part of its own (black, gold, white, red,
+  brown, gray, yellow, blue, green; the yellow paint blob is the outline's gold, split off by a
+  seed) so the user can give any part any filament in Bambu Studio: on the 4-slot AMS they'll
+  likely print brown/gray/blue/green as white; with more AMS slots, as their real colors. Don't
+  merge colors in the model.
+- Hanging loop: a param in the same `.scad` (`hanging_loop` auto/on/off, `loop_hole`,
+  `loop_wall`); `auto` = on for `art_teacher_santa` only. Ring on the top edge straight above
+  the center of area (`<P>_LOOP_PX` from the tracer), filleted on, face gold like the outline.
+- The user saved `publication/cat_mascot/cat_mascot_santa.3mf` as a Bambu Studio project:
+  `export_model.py` leaves such a 3MF alone (writes the new one to `build/export/`).
 - As the user asked: same thickness as the gingerbread ornaments (5 mm), completely flat
   picture (no raised lines), printed picture face down on a smooth plate, the back all black.
   Size like the cookies: 120 mm wide by default (90-150).

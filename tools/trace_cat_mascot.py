@@ -1,11 +1,14 @@
-"""Trace the cat mascot's two pictures (Santa hat, plain) for src/cat_mascot/cat_mascot.scad.
+"""Trace the cat mascot's pictures (Santa hat, plain, art teacher in a Santa hat) for
+src/cat_mascot/cat_mascot.scad.
 
     python tools/trace_cat_mascot.py           # writes src/cat_mascot/cat_mascot_<design>_trace.scad
     python tools/trace_cat_mascot.py --check   # also build/cat_mascot_<design>/check.png
+    python tools/trace_cat_mascot.py cat_mascot_art_teacher_santa   # only that picture
 
-Both pictures are clean flat-color art on white: a black cat with a gold outline and gold
-markings, white eyes and teeth (and the hat's red, with white fur). The steps are in
-tools/flat_trace.py; the settings for each picture are below.
+The pictures are clean flat-color art on white: a black cat with a gold outline and gold
+markings, white eyes and teeth (and the hat's red, with white fur; the art teacher also has a
+brush and a palette of paints). The steps are in tools/flat_trace.py; the settings for each
+picture are below.
 """
 import sys
 from pathlib import Path
@@ -43,6 +46,22 @@ CONFIGS = [
         "data": "src/cat_mascot/cat_mascot_plain_trace.scad",
         "palette": {"black": (0, 1, 0), "gold": (250, 194, 9), "white": (253, 253, 253)},
         "order": ["gold", "white"],
+    },
+    {
+        **COMMON,
+        "name": "cat_mascot_art_teacher_santa",
+        "title": "Cat mascot as an art teacher in a Santa hat",
+        "prefix": "ART_SANTA",
+        "image": "src/cat_mascot/reference/cat_mascot_art_teacher_santa_reference.png",
+        "data": "src/cat_mascot/cat_mascot_art_teacher_santa_trace.scad",
+        # every color of the picture gets a part of its own, so each can be given any filament
+        "palette": {"black": (0, 1, 0), "gold": (254, 188, 3), "white": (254, 254, 254),
+                    "red": (191, 3, 1), "brown": (119, 48, 1), "gray": (184, 184, 185),
+                    "blue": (0, 121, 253), "green": (14, 147, 15)},
+        # the yellow paint blob on the palette is the outline's gold: its own part all the same
+        "split": {"yellow": ("gold", [(965, 565)])},
+        # brush: red paint over the brown bristles, gray ferrule over the handle; paint over palette
+        "order": ["gold", "white", "brown", "gray", "red", "yellow", "blue", "green"],
     },
 ]
 
