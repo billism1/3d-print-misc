@@ -24,13 +24,16 @@ for clean digital art instead of photos of cookies:
      in "order" (and out past the silhouette), and the model cuts every color clear of the ones
      above it and clips all of them to the outline. So no hairline of base color can open up
      between two colors that touch, nor between a color and the edge.
+     The silhouette's long, nearly level (or upright) edges that lie on one line, like flat
+     paw bottoms standing on one ground line, are snapped exactly onto it: the model's sloped
+     edges (roof()) fail on edges that are almost, but not quite, in line, and leave a step.
 
 The data file defines, with the setting "prefix" (e.g. SANTA) in front of each name:
   <P>_WIDTH_PX, <P>_HEIGHT_PX   the silhouette's size in the picture
   <P>_ORIGIN_PX                 the center of its bounding box: the model's origin
   <P>_LOOP_PX                   where a hanging loop goes: the top edge straight above the
                                 silhouette's center of area, so an ornament hangs straight
-  <P>_MIN_WIDTH                the smallest width (mm) the detail was checked at
+  <P>_MIN_WIDTH                 the smallest width (mm) the detail was checked at
   <P>_OUTLINE                   the silhouette (one ring)
   <P>_<COLOR>                   pieces of each traced color: each a list of rings, outline first
 Coordinates stay in picture pixels (x right, y down); the model maps them to mm.
@@ -133,6 +136,30 @@ def contours(fmask, sigma_px, eps_px, offset=(0, 0)):
         if rings:
             out.append(rings)
     return out
+
+
+def level_edges(ring, tol_deg=1.0, tol_px=1.5, min_len_px=15):
+    """The ring with its long, nearly level or upright edges snapped exactly level or upright,
+    and those that lie on one line (within tol_px) onto the same line."""
+    r = np.array(ring, np.float64)
+    nxt = np.roll(np.arange(len(r)), -1)
+    for ax in (1, 0):                                  # level edges share y, upright edges share x
+        d = r[nxt] - r
+        length = np.hypot(d[:, 0], d[:, 1])
+        along = np.abs(d[:, 1 - ax])
+        edges = [i for i in range(len(r)) if length[i] >= min_len_px
+                 and np.degrees(np.arctan2(np.abs(d[i, ax]), along[i])) < tol_deg]
+        edges.sort(key=lambda i: r[i, ax])
+        groups = []
+        for i in edges:
+            if groups and abs(r[i, ax] - np.mean([r[j, ax] for j in groups[-1]])) <= tol_px:
+                groups[-1].append(i)
+            else:
+                groups.append([i])
+        for g in groups:
+            pts = sorted({k for i in g for k in (i, nxt[i])})
+            r[pts, ax] = np.mean(r[pts, ax])
+    return r
 
 
 def fmt_ring(r):
@@ -296,6 +323,7 @@ def run(cfg):
         npts += sum(len(r) for rings in out[nm] for r in rings)
     outline = contours(cv2.GaussianBlur(sil.astype(np.float32), (0, 0), 1.0), 4.0, 0.3)
     outline = max(outline, key=lambda rs: cv2.contourArea(rs[0].astype(np.float32)))[0]
+    outline = level_edges(outline)
     npts += len(outline)
     print("pieces: " + ", ".join(f"{len(v)} {nm}" for nm, v in out.items()) + f"; {npts} points")
 

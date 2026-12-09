@@ -33,8 +33,8 @@ CONFIGS = [
         "image": "src/cat_mascot/reference/cat_mascot_santa_reference.png",
         "data": "src/cat_mascot/cat_mascot_santa_trace.scad",
         # colors as they are in the picture (k-means of its pixels)
-        "palette": {"black": (0, 1, 0), "gold": (250, 181, 16), "white": (253, 253, 253),
-                    "red": (205, 11, 3)},
+        "palette": {"black": (0, 0, 0), "gold": (253, 182, 2), "white": (254, 254, 254),
+                    "red": (192, 1, 0)},
         "order": ["gold", "white", "red"],
     },
     {
@@ -44,7 +44,7 @@ CONFIGS = [
         "prefix": "PLAIN",
         "image": "src/cat_mascot/reference/cat_mascot_plain_reference.png",
         "data": "src/cat_mascot/cat_mascot_plain_trace.scad",
-        "palette": {"black": (0, 1, 0), "gold": (250, 194, 9), "white": (253, 253, 253)},
+        "palette": {"black": (0, 0, 0), "gold": (253, 188, 4), "white": (254, 254, 254)},
         "order": ["gold", "white"],
     },
     {

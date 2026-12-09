@@ -60,6 +60,9 @@ ornaments); `art_teacher_santa` an ornament.
 - Hanging loop: a param in the same `.scad` (`hanging_loop` auto/on/off, `loop_hole`,
   `loop_wall`); `auto` = on for `art_teacher_santa` only. Ring on the top edge straight above
   the center of area (`<P>_LOOP_PX` from the tracer), filleted on, face gold like the outline.
+- The user corrected the `santa` and `plain` pictures (2026-12-08: an extra toe on the right
+  most paw removed; the Santa picture was redrawn at a slightly different size). Trace from
+  the pictures as they are; don't add or remove detail in the model.
 - The user saved `publication/cat_mascot/cat_mascot_santa.3mf` as a Bambu Studio project:
   `export_model.py` leaves such a 3MF alone (writes the new one to `build/export/`).
 - As the user asked: same thickness as the gingerbread ornaments (5 mm), completely flat

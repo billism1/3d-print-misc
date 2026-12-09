@@ -141,6 +141,9 @@ def add_mesh(name, V, F, mat):
     bpy.context.scene.collection.objects.link(ob)
     # shade smooth where faces meet at under 30 deg, flat elsewhere (keeps edges crisp)
     bm = bmesh.new(); bm.from_mesh(me)
+    # zero-area slivers (CSG leftovers, e.g. where roof() surfaces meet at a corner) have no
+    # proper normal: with smooth shading they spoil the vertex normal and render a dark speck
+    bmesh.ops.dissolve_degenerate(bm, dist=0.0005 * MM, edges=bm.edges[:])
     for f in bm.faces:
         f.smooth = True
     for e in bm.edges:
