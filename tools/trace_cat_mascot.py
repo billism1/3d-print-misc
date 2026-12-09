@@ -58,10 +58,14 @@ CONFIGS = [
         "palette": {"black": (0, 1, 0), "gold": (254, 188, 3), "white": (254, 254, 254),
                     "red": (191, 3, 1), "brown": (119, 48, 1), "gray": (184, 184, 185),
                     "blue": (0, 121, 253), "green": (14, 147, 15)},
-        # the yellow paint blob on the palette is the outline's gold: its own part all the same
-        "split": {"yellow": ("gold", [(965, 565)])},
+        # parts of their own all the same: the yellow paint blob on the palette (the outline's
+        # gold), and the red of the brush and of the palette's paint blob (the hat stays "red")
+        "split": {"yellow": ("gold", [(965, 565)]),
+                  "brush_red": ("red", [(560, 430)]),
+                  "palette_red": ("red", [(1055, 495)])},
         # brush: red paint over the brown bristles, gray ferrule over the handle; paint over palette
-        "order": ["gold", "white", "brown", "gray", "red", "yellow", "blue", "green"],
+        "order": ["gold", "white", "brown", "gray", "red", "brush_red", "yellow", "palette_red",
+                  "blue", "green"],
     },
 ]
 

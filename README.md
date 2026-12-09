@@ -19,7 +19,7 @@ Miscellaneous 3D models too small to warrant their own repository. Each model li
 | Tiny Trophy — multi-color (AMS), sliced | [trophy_cup.scad](src/trophy_cup.scad) + base | [tiny_trophy_pla_ams.3mf](publication/tiny_trophy_pla_ams.3mf) |
 | Cat mascot — flat picture, Santa hat (AMS, 4 colors) | [cat_mascot.scad](src/cat_mascot/cat_mascot.scad) (`design="santa"`) | [cat_mascot_santa.3mf](publication/cat_mascot/cat_mascot_santa.3mf) |
 | Cat mascot — flat picture, plain (AMS, 3 colors) | [cat_mascot.scad](src/cat_mascot/cat_mascot.scad) (`design="plain"`) | [cat_mascot_plain.3mf](publication/cat_mascot/cat_mascot_plain.3mf) |
-| Cat mascot — art teacher ornament, Santa hat (AMS, 9 color parts) | [cat_mascot.scad](src/cat_mascot/cat_mascot.scad) (`design="art_teacher_santa"`) | [cat_mascot_art_teacher_santa.3mf](publication/cat_mascot/cat_mascot_art_teacher_santa.3mf) |
+| Cat mascot — art teacher ornament, Santa hat (AMS, 11 color parts) | [cat_mascot.scad](src/cat_mascot/cat_mascot.scad) (`design="art_teacher_santa"`) | [cat_mascot_art_teacher_santa.3mf](publication/cat_mascot/cat_mascot_art_teacher_santa.3mf) |
 
 ## Cat mascot
 
@@ -27,8 +27,9 @@ A flat multi-color plaque of a black cat mascot, traced from a picture, printed 
 down on a smooth plate so the picture is flat and smooth; the back is plain black. 120 x 95 mm
 (Santa hat) or 120 x 85 mm (plain), 5 mm thick, by default. The art teacher (brush and paint
 palette, Santa hat) is an ornament: 120 x 132 mm with its hanging loop (`hanging_loop`), and
-every color is a part of its own, so brown, gray, blue and green can be printed in white on a
-4-slot AMS or in their own colors with more.
+every color is a part of its own (the hat's, the brush's and the palette's red too), so
+brown, gray, blue and green can be printed in white on a 4-slot AMS or in their own colors with
+more.
 
 ![Cat mascot in a Santa hat](images/cat_mascot/cat_mascot_santa.png)
 ![Cat mascot as an art teacher, ornament](images/cat_mascot/cat_mascot_art_teacher_santa.png)
@@ -36,7 +37,7 @@ every color is a part of its own, so brown, gray, blue and green can be printed 
 - Print: PLA, 0.20 mm layers, smooth PEI (High Temp) plate, no supports, **bottom shell
   layers 5** (so the 1 mm picture layer prints solid). Load the 3MF and give each part its
   filament: black, gold, white (and red; for the art teacher, any of the four for each of
-  brown, gray, yellow, blue, green).
+  brown, gray, brush_red, yellow, palette_red, blue, green).
 - Regenerate: `python tools/trace_cat_mascot.py` (trace the pictures), then
   `python tools/export_model.py --all` (STLs + 3MF) and `python tools/render_images.py`
   (renders). Needs OpenSCAD Nightly (roof feature), Python 3 with OpenCV, NumPy, SciPy, and

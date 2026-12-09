@@ -4,9 +4,10 @@
 //   black:  the cat, and the whole back of the plaque
 //   gold:   the outline round the cat and its markings, nose and mouth (and the hanging loop)
 //   white:  eyes, glints, teeth (and the hat's fur and pompom, the palette)
-//   red:    the Santa hat (and the paint on the brush and the palette)
-//   art teacher only: brown (brush), gray (its ferrule), yellow, blue, green (paints on the
-//   palette; the yellow is the outline's gold, a part of its own so it can be changed)
+//   red:    the Santa hat
+//   art teacher only: brown (brush), gray (its ferrule), brush_red (the paint on the brush),
+//   palette_red, yellow, blue, green (paints on the palette); brush_red, palette_red and
+//   yellow are the hat's red and the outline's gold, parts of their own so each can be changed
 // Every color is a part of its own, so each can be given any filament in the slicer (several
 // parts can share one: e.g. the brown, gray, blue and green as white on a 4-slot AMS).
 //
@@ -53,7 +54,7 @@ loop_wall = 3.5;           // [2.5:0.5:6]
 
 /* [Output] */
 // preview = colored, face up; all = one-color body; a color = that filament's STL
-part = "preview";          // [preview, all, black, gold, white, red, brown, gray, yellow, blue, green]
+part = "preview";          // [preview, all, black, gold, white, red, brown, gray, brush_red, yellow, palette_red, blue, green]
 // Turn the parts face up, as seen (for renders only: print them face down, display = false)
 display = false;
 
@@ -76,14 +77,16 @@ LAYERS = [
     [["gold", SANTA_GOLD], ["white", SANTA_WHITE], ["red", SANTA_RED]],
     [["gold", PLAIN_GOLD], ["white", PLAIN_WHITE]],
     [["gold", ART_SANTA_GOLD], ["white", ART_SANTA_WHITE], ["brown", ART_SANTA_BROWN],
-     ["gray", ART_SANTA_GRAY], ["red", ART_SANTA_RED], ["yellow", ART_SANTA_YELLOW],
+     ["gray", ART_SANTA_GRAY], ["red", ART_SANTA_RED], ["brush_red", ART_SANTA_BRUSH_RED],
+     ["yellow", ART_SANTA_YELLOW], ["palette_red", ART_SANTA_PALETTE_RED],
      ["blue", ART_SANTA_BLUE], ["green", ART_SANTA_GREEN]],
 ][D];
 N = len(LAYERS);
 LOOP_COLOR = "gold";                                       // the outer outline's color, round the ring
 // preview colors, as in the pictures
 SHADES = [["black", [0.08, 0.08, 0.08]], ["gold", [0.98, 0.71, 0.06]], ["white", [0.97, 0.96, 0.93]],
-          ["red", [0.80, 0.05, 0.02]], ["brown", [0.47, 0.19, 0.01]], ["gray", [0.72, 0.72, 0.73]],
+          ["red", [0.80, 0.05, 0.02]], ["brush_red", [0.80, 0.05, 0.02]], ["palette_red", [0.80, 0.05, 0.02]],
+          ["brown", [0.47, 0.19, 0.01]], ["gray", [0.72, 0.72, 0.73]],
           ["yellow", [1.00, 0.80, 0.10]], ["blue", [0.00, 0.47, 0.99]], ["green", [0.05, 0.58, 0.06]]];
 function shade(name) = [for (s = SHADES) if (s[0] == name) s[1]][0];
 

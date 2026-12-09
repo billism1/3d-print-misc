@@ -28,7 +28,7 @@ WORK = ROOT / "build" / "render"
 # Render color of each filament (part name -> hex), in the order they're passed to Blender
 COLORS = {"black": "#202020", "gold": "#f2b01e", "white": "#f4f1ea", "red": "#c62a22",
           "brown": "#7a3410", "gray": "#a9aaad", "yellow": "#ffcc1a", "blue": "#1f78f0",
-          "green": "#1e9a2a"}
+          "green": "#1e9a2a", "brush_red": "#c62a22", "palette_red": "#c62a22"}
 
 # name -> how to make it
 #   scad:      model file, relative to the repo; exported once per color with -D <var>="<color>"
@@ -56,7 +56,8 @@ IMAGES = {
     "cat_mascot_art_teacher_santa": {
         "scad": "src/cat_mascot/cat_mascot.scad",
         "folder": "cat_mascot",
-        "colors": {k: COLORS[k] for k in ("black", "gold", "white", "red", "brown", "gray", "yellow", "blue", "green")},
+        "colors": {k: COLORS[k] for k in ("black", "gold", "white", "red", "brown", "gray", "brush_red", "yellow",
+                                               "palette_red", "blue", "green")},
         "defines": {"design": "art_teacher_santa", "display": True},
         "render": ["--size", "1300x1400", "--azimuth", "-10", "--elevation", "60", "--layer-height", "0", "--exposure", "0.6"],
     },

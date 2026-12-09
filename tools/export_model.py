@@ -42,7 +42,8 @@ MODELS = {
     "cat_mascot_art_teacher_santa": {"scad": "src/cat_mascot/cat_mascot.scad",
                                      "defines": {"design": "art_teacher_santa"},
                                      "colors": ["black", "gold", "white", "red", "brown", "gray",
-                                                "yellow", "blue", "green"]},
+                                                "brush_red", "yellow", "palette_red", "blue",
+                                                "green"]},
 }
 
 

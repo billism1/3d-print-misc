@@ -52,9 +52,10 @@ ornaments); `art_teacher_santa` an ornament.
   `"plain"` (black, gold, white), `"art_teacher_santa"` (Santa hat, brush and paint palette;
   `cat_mascot_art_teacher_santa_reference.png`). Exported as `cat_mascot_<design>.3mf` +
   per-color STLs, rendered as `images/cat_mascot/cat_mascot_<design>.png`.
-- Art teacher: every color of the picture is a part of its own (black, gold, white, red,
-  brown, gray, yellow, blue, green; the yellow paint blob is the outline's gold, split off by a
-  seed) so the user can give any part any filament in Bambu Studio: on the 4-slot AMS they'll
+- Art teacher: every color of the picture is a part of its own (black, gold, white, red (the
+  hat), brown, gray, brush_red, palette_red, yellow, blue, green; the brush's and the palette's
+  red and the yellow paint blob are the hat's red and the outline's gold, split off by seeds,
+  as the user asked) so the user can give any part any filament in Bambu Studio: on the 4-slot AMS they'll
   likely print brown/gray/blue/green as white; with more AMS slots, as their real colors. Don't
   merge colors in the model.
 - Hanging loop: a param in the same `.scad` (`hanging_loop` auto/on/off, `loop_hole`,
