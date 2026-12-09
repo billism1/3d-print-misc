@@ -63,8 +63,10 @@ ornaments); `art_teacher_santa` an ornament.
 - The user corrected the `santa` and `plain` pictures (2026-12-08: an extra toe on the right
   most paw removed; the Santa picture was redrawn at a slightly different size). Trace from
   the pictures as they are; don't add or remove detail in the model.
-- The user saved `publication/cat_mascot/cat_mascot_santa.3mf` as a Bambu Studio project:
-  `export_model.py` leaves such a 3MF alone (writes the new one to `build/export/`).
+- `export_model.py` leaves a 3MF that Bambu Studio saved alone and writes the new one to
+  `build/export/`. When that happens, tell the user plainly that the published 3MF is still the
+  old model, and ask whether to replace it (2026-12-08: the user saved the Santa 3MF in Bambu,
+  missed that note, and chose to replace it; the old project went to `build/backup/`).
 - As the user asked: same thickness as the gingerbread ornaments (5 mm), completely flat
   picture (no raised lines), printed picture face down on a smooth plate, the back all black.
   Size like the cookies: 120 mm wide by default (90-150).
